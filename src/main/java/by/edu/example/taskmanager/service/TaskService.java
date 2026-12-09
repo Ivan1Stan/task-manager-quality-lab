@@ -37,6 +37,8 @@ public class TaskService {
             throw new InvalidTaskDataException("Название задачи не должно быть пустым");
         }
 
+        System.out.println("Test error");
+
         // Убираем System.out.println, используем параметризованный логгер
         log.debug("Creating task with title: {}", title);
 
