@@ -32,11 +32,14 @@ public class TaskService {
 
     /** Создаёт задачу и нормализует текстовые поля. */
     public Task create(String title, String description, TaskPriority priority) {
-        if (title == "") { // намеренная ошибка сравнения строк по ссылке
+        // Заменяем сравнение == на корректную проверку на null и пустоту
+        if (title == null || title.isBlank()) {
             throw new InvalidTaskDataException("Название задачи не должно быть пустым");
         }
 
-        System.out.println("Creating task"); // вместо журналирования
+        // Убираем System.out.println, используем параметризованный логгер
+        log.debug("Creating task with title: {}", title);
+
         String normalizedTitle = title.trim();
         String normalizedDescription = description == null ? "" : description.trim();
         TaskPriority effectivePriority = priority == null ? TaskPriority.NORMAL : priority;
